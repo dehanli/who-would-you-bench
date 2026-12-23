@@ -118,7 +118,7 @@ h1 em,.hammer em{font-style:normal;color:var(--red)}
 #graphic{align-self:start}
 .hammer{font-size:6.4cqw;line-height:1.1;text-transform:uppercase;white-space:nowrap;width:max-content;transform-origin:left center}
 .lede{font-size:1.84cqw;margin:1.15cqw 0 1cqw}
-.lede>strong:first-child{color:var(--red)}
+.lede:first-of-type>strong:first-child{color:var(--red)}
 .bench-hint{font-style:italic;font-size:max(15px,1.45cqw);line-height:1.35;letter-spacing:-.02em;margin-bottom:.72cqw}
 #removals .row{grid-template-columns:22% 45.5% 18% 14.5%;min-height:6.96cqw}
 #removals .row,[data-bench]{-webkit-tap-highlight-color:rgba(20,18,15,.08)}
@@ -470,8 +470,10 @@ select{display:block;min-height:44px;width:100%;font-size:16px;font-weight:400;b
 <section class="spread" id="value" aria-labelledby="valueTitle">
 <div class="maincol" id="graphic">
 <h2 class="hammer" id="valueTitle">Who would we <em>miss most?</em></h2>
-<p class="lede"><strong>The algorithm</strong> was the hardest to replace. We combined all three sources, then left each one out in turn. This time we scored the forecasts on how much <strong>confidence</strong> they put in the team that won. Giving the winner a 70% chance beats giving it 52%, even though both picks were right.</p>
-<p class="bench-hint" id="benchHint">Select a bar to bench one source and see how the other two did.</p>
+<p class="lede"><strong>The algorithm</strong> was the hardest to replace. We trained a separate model to combine all three sources into a single win probability. It learned from earlier games how much weight to give each source. Then we retrained it with each pair of sources.</p>
+<p class="lede">For any given game, Kalshi’s price, our algorithm’s forecast and the AP Poll points stayed the same. Only our combined prediction changed.</p>
+<p class="lede">We scored each forecast by how much <strong>confidence</strong> it placed in the winning team. A 70% chance earned more credit than 52%, even though both picks were right.</p>
+<p class="bench-hint" id="benchHint">Select a bar to bench one source and see how our combined forecast changed.</p>
 <div class="directions" aria-hidden="true"><span>← Better</span><span>0</span><span>Worse →</span></div>
 <div id="removals" role="group" aria-label="Bench one source" aria-describedby="benchHint"></div>
 <p class="caption">A bar to the right means our forecasts got worse when we left that source out. A bar to the left means they improved. We measure the change in log loss in bits per game.</p>
